@@ -102,15 +102,129 @@ v1.0.9 的报告目录是 `<a href="#s6">`，但脚本里先 `preventDefault()` 
 
 解压后即可 `git push` 或网页端拖拽上传。
 
-## 安装与使用
+## 安装与使用（从下载到拿到报告，含可能踩的坑）
 
-把 `skills/` 下的五个目录拷到你的助手技能目录（如 `.doubao/agent_mode/workspace/.user_skills/`），或直接用 `scripts/install.ps1 -Destination <技能目录>`。
+一句话：**把五个技能目录放进助手的 skills 目录，然后对助手说一句话。** 不用命令行也能完成——第 2 节的“路线 A”就是让助手自己装。
 
-装好后直接对助手说：
+### 0. 先确认三件事
 
-> 我用 shop-hit-radar，店铺链接是 https://shop…… ，看看这一季能上什么。
+| 你需要 | 具体要求 | 没有会怎样 |
+|---|---|---|
+| 一个支持 Skill 的助手 | 豆包办公 / WorkBuddy / Claude 等能读 `SKILL.md` 的对话式助手 | 只能按 `docs/00-workflow.md` 手工跑八步 |
+| 一个能登录的店铺或分类页 | 自己的淘宝店首页、店铺分类页，或想对标的分类页链接 | 01 跑不了，后面全停 |
+| 一台能开浏览器的电脑 | Windows / macOS 都行，装不装 Python 都不影响主流程 | Python 只用于自检与重生成报告 |
 
-它会先跑 01 店情校准，再问你平台范围，然后一路跑到台账。
+### 1. 把包拿到本地（二选一）
+
+- **下载 zip（推荐）**：[store-hit-radar-v1.0.10.zip](https://aka.doubaocdn.com/s/gYPounFppY)，解压到任意目录，例如 `D:\tools\store-hit-radar`。
+- **用 Git**：`git clone https://github.com/ALisonghong/store-hit-radar.git`。
+
+解压后应该看到这几项：`skills/`、`docs/`、`scripts/`、`tests/`、`examples/`、`README.md`。如果只有一层文件夹套着（`store-hit-radar-v1.0.10\store-hit-radar-v1.0.10\...`），往外提一层再用，否则后面路径全对不上。
+
+### 2. 装进助手（三条路，从最省事往下排）
+
+**路线 A（推荐，零命令）：让助手自己装**
+
+把这段话发给助手，只改里面的路径：
+
+```text
+把 D:\tools\store-hit-radar\skills 下的五个目录（shop-hit-radar、platform-hit-scan、
+shop-fit-sourcing、dropship-gates、pricing-and-launch）复制到你的技能目录 .user_skills 下，
+保持 <名字>/SKILL.md 的结构；复制完列一下目录，确认五个都在。
+```
+
+它会把目录建好、文件拷完，再把结果念给你听。
+
+**路线 B：一行命令（Windows PowerShell / macOS 终端）**
+
+```powershell
+cd D:\tools\store-hit-radar
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
+```
+
+装到别处就加参数：`-Destination "C:\Users\你\...\.user_skills"`；macOS / Linux 用 `bash scripts/install.sh ~/.claude/skills`。
+
+**路线 C：手动复制（不用脚本，最可控）**
+
+1. 打开解压目录里的 `skills\`；
+2. 把里面的**五个文件夹整体**复制（是文件夹，不是文件夹里的文件）；
+3. 贴到助手的技能目录，Windows 上豆包通常是：
+   `C:\Users\<你的用户名>\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\`
+   （`AppData` 是隐藏目录，地址栏直接粘路径回车就能进）；
+4. 其他助手的常见位置：`~/.claude/skills`、`~/.workbuddy/skills`。
+
+### 3. 装完自检（30 秒，四道检查）
+
+| 检查 | 怎么做 | 合格的标志 |
+|---|---|---|
+| 目录层级对 | 看 `.user_skills\shop-hit-radar\` 里是不是直接就是 `SKILL.md` | 不能再套一层同名目录 |
+| 五个都在 | 数一下 `.user_skills\` 下新增了几个文件夹 | 正好 5 个，名字与上表一致 |
+| 文件头对 | 用记事本打开任意 `SKILL.md` | 前几行有 `name:` 与 `description:` |
+| 助手认得 | 新开一个对话，问“你现在能用 shop-hit-radar 吗” | 能复述八步流程就是装上了 |
+
+装了 Python 想做更严的检查，在包目录里跑 `python scripts\validate_skills.py`，正常输出 `checked: 119 items` 加 `OK`。
+
+### 4. 第一次跑：把四件事说清楚
+
+助手不会读心，下面四行写全，它就能一路跑到台账：
+
+```text
+用 shop-hit-radar 跑一遍。
+店铺/分类页：https://shop...........
+类目范围：all（包袋、手套、针织外套都要覆盖）
+平台：淘宝 + 1688（抖音、小红书可选）
+交付：店铺档案 + 30 个候选 + 10 个进 1688 + HTML/PDF 报告 + 1688 收藏清单
+```
+
+- 不写**类目范围**，它会先问你一句；不写**平台**，它默认淘宝 + 1688；
+- 第一次跑建议只给一个店、一个类目，跑通再扩大；
+- 想先看效果不跑真数据，可以直接让它用包里的样例数据出报告。
+
+### 5. 跑起来之后，你只需要配合两件事
+
+| 步 | 它在干什么 | 要你做什么 |
+|---|---|---|
+| 01 | 打开店铺首页与分类页，拄 SKU 数、价格带、DSR | 给链接；有验证码就点一下 |
+| 02 | 四平台搜同款，记下赞/藏/评与上架时间 | 遇登录墙会停（见下） |
+| 03 | 算共振分 R，剔掉代理指标 | 无 |
+| 04 | 七维 21 分适配，跑八条一票否决 | 无 |
+| 05 | 1688 搜同款、三家比价 | 需要你登录 1688 |
+| 06 | 核对代发价、起订量、48h 发货 | 同上 |
+| 07 | 算三档价与净利、做敏感性 | 无 |
+| 08 | 逐款收藏、核对收藏夹、出台账与 7 天看板 | 确认收藏夹没漏 |
+
+**必须你本人做的两件事**：
+
+1. **登录墙**。流程是：它停 → 请你接管 → 你登完回来说“继续” → 它接着跑。你不想登就说“跳过”，它会降级并把该平台标成 `pending_login`，不会拿转载文章凑数（这是 v1.0.10 的硬规矩）。
+2. **1688 收藏**。硬规矩要求逐款点收藏并回头核对收藏夹，这一步得用你的账号，别中途手动删。
+
+### 6. 东西落在哪
+
+| 产物 | 典型文件名 | 怎么用 |
+|---|---|---|
+| 报告（网页） | `爆款雷达-<店名>-<日期>.html` | 双击就开，目录可点，Ctrl+P 可存 PDF |
+| 台账 | `选品定价台账-<店名>-<日期>.csv` | Excel / WPS 直接开，填上架进度 |
+| 中间数据 | `店铺档案-*.json`、`扫描结果-*.json` | 换人复算、或下个月对比用 |
+| 上架清单 | 报告第 08 节 | 标题/主图/价格按它改，7 天后回填五个数 |
+
+### 7. 升级与卸载
+
+- **升级**：删掉旧的五个目录，再把新的五个放进去（先删后放，避免旧 `references/` 残留）。
+- **卸载**：删掉五个目录即可。没有注册表、没有后台进程、不绑定账号。
+
+### 8. 常见问题（对症下药）
+
+| 症状 | 原因 | 处理 |
+|---|---|---|
+| 助手说没这个技能 | 目录多套了一层（`shop-hit-radar\shop-hit-radar\SKILL.md`） | 调成 `.user_skills\<名字>\SKILL.md` |
+| `install.ps1` 报“禁止运行脚本” | PowerShell 执行策略 | 用 `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1` |
+| 跑到 02 就停住 | 登录墙，设计如此 | 登录后回来说“继续”；或说“跳过”降级 |
+| 报告里点目录没反应 | 用的是 v1.0.9 旧外壳 | 用本包 `scripts/report_shell.py` 重新生成 |
+| 一整页都是 UNKNOWN | 页面没采到或被风控拦 | 不要让它编，补采或缩小类目范围 |
+| 命令行提示没有 `python` | 没装 Python | 只影响自检与重生成，装 Python 3.10+ 或直接跳过 |
+| 1688 看到的价格与报告不符 | 页面批发价 ≠ 登录后分销价 | 按 06 要求登录后再核对，别用页面价算到手 |
+
+更细的手工跑法与各步输入输出，见 `docs/00-workflow.md`；指标公式与阈值见 `docs/01-metrics.md`。
 
 ## 设计原则
 
