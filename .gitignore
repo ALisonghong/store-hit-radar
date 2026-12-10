@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.DS_Store
+*.log
+
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+.env
+.env.*
+credentials.json
+secrets/
