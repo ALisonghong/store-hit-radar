@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="报告吸顶目录与锚点跳转效果">
+  <title>吸顶目录与锚点跳转</title>
+  <desc>点击目录项由浏览器原生锚点完成跳转，脚本只负责高亮与兜底。</desc>
+
+  <rect width="1280" height="360" fill="#f5f6f8"/>
+
+  <!-- 目录条 -->
+  <rect x="0" y="0" width="1280" height="64" fill="#ffffff"/>
+  <line x1="0" y1="64" x2="1280" y2="64" stroke="#e2e7ef"/>
+  <text x="48" y="39" font-family="'Microsoft YaHei',sans-serif" font-size="11" fill="#9aa8bb" letter-spacing="2">目录</text>
+
+  <g font-family="'Microsoft YaHei',sans-serif" font-size="13">
+    <a href="#s0"><text x="104" y="39" fill="#5d6b80">结论先行</text></a>
+    <a href="#s1"><text x="190" y="39" fill="#5d6b80">01 店情</text></a>
+    <a href="#s2"><text x="272" y="39" fill="#5d6b80">02–03 扫描</text></a>
+    <a href="#s3"><text x="378" y="39" fill="#5d6b80">04 适配</text></a>
+    <a href="#s4"><text x="468" y="39" fill="#5d6b80">05 货源</text></a>
+    <a href="#s5"><text x="558" y="39" fill="#5d6b80">06 双闸</text></a>
+    <a href="#s6"><text x="648" y="39" fill="#5d6b80">07 定价</text></a>
+    <a href="#s7"><text x="738" y="39" fill="#b8420f" font-weight="700">08 交付</text></a>
+  </g>
+  <line x1="738" y1="52" x2="792" y2="52" stroke="#ff7a59" stroke-width="2"/>
+
+  <!-- 跳转指示 -->
+  <g>
+    <path d="M765 62 C 765 104, 690 104, 662 132" fill="none" stroke="#ff7a59" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M662 132 l -13 -4 l 6 -13 z" fill="#ff7a59"/>
+  </g>
+
+  <!-- 目标章节 -->
+  <rect x="48" y="140" width="1184" height="152" rx="14" fill="#ffffff" stroke="#ffd9cd"/>
+  <rect x="48" y="140" width="6" height="152" rx="3" fill="#ff7a59"/>
+  <text x="80" y="176" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#b8420f" letter-spacing="1">08 交付</text>
+  <text x="80" y="210" font-family="'Microsoft YaHei',sans-serif" font-size="20" font-weight="700" fill="#16233a">7 条可上架 · 首批先上 3 条</text>
+  <text x="80" y="240" font-family="'Microsoft YaHei',sans-serif" font-size="13" fill="#5d6b80">URL 变成 #s7，标题落在吸顶目录下方 56px，目录项同步加深</text>
+  <text x="80" y="266" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#9aa8bb">scroll-margin-top: 56px</text>
+
+  <!-- 技术说明 -->
+  <g font-family="'Microsoft YaHei',sans-serif" font-size="12">
+    <rect x="48" y="312" width="374" height="30" rx="15" fill="#e6f5ee"/>
+    <text x="66" y="332" fill="#1f7a4d">✓ 跳转＝原生锚点，零 preventDefault</text>
+
+    <rect x="438" y="312" width="374" height="30" rx="15" fill="#e8f0fb"/>
+    <text x="456" y="332" fill="#1d4f91">✓ 700ms 未动 → location.hash → scrollIntoView</text>
+
+    <rect x="828" y="312" width="404" height="30" rx="15" fill="#f1f3f7"/>
+    <text x="846" y="332" fill="#5d6b80">✓ 打印态隐藏目录与回顶按钮</text>
+  </g>
+</svg>
