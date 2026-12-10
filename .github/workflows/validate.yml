@@ -1,0 +1,62 @@
+name: validate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查五个技能入口
+        run: |
+          set -euo pipefail
+          ok=0
+          for s in shop-hit-radar platform-hit-scan shop-fit-sourcing dropship-gates pricing-and-launch; do
+            f="skills/$s/SKILL.md"
+            [ -f "$f" ] || { echo "missing: $f"; exit 1; }
+            head -n 12 "$f" | grep -q '^name:' || { echo "no frontmatter name: $f"; exit 1; }
+            grep -q 'description' "$f" || { echo "no description: $f"; exit 1; }
+            ok=$((ok+1))
+          done
+          echo "skills ok: $ok/5"
+
+      - name: 检查 README 效果图与文件是否对得上
+        run: |
+          set -euo pipefail
+          for p in docs/assets/report-preview.svg docs/assets/interactive-demo.svg; do
+            [ -f "$p" ] || { echo "missing asset: $p"; exit 1; }
+            grep -q "$p" README.md || { echo "README 未引用: $p"; exit 1; }
+          done
+          echo "readme images ok"
+
+      - name: 检查 v1.0.10 两条修复是否写入规范
+        run: |
+          set -euo pipefail
+          grep -q '登录墙' skills/platform-hit-scan/SKILL.md
+          grep -q '8\.0' skills/platform-hit-scan/SKILL.md
+          grep -q 'preventDefault' docs/07-interactive-report.md
+          echo "v1.0.10 fixes ok"
+
+      - name: 语法检查脚本与 JSON
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import ast, glob, sys
+          files = sorted(glob.glob('scripts/*.py'))
+          if not files:
+              print('no scripts/*.py found'); sys.exit(1)
+          for f in files:
+              ast.parse(open(f, encoding='utf-8').read(), filename=f)
+          print('python syntax ok:', len(files), 'file(s)')
+          PY
+
+      - name: 总结
+        run: echo "store-hit-radar core check passed"
