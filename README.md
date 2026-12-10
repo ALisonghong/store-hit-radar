@@ -76,25 +76,21 @@ v1.0.9 的报告目录是 `<a href="#s6">`，但脚本里先 `preventDefault()` 
 
 ```
 skills/          五个技能（SKILL.md + references）
-docs/            八步口径详解与模板
-scripts/         可复算的计算与报告脚本（metrics / scoring / render_report_html / report_shell）
-examples/        样例报告（HTML）与台账
+docs/            口径详解：07 交互报告规范等
+scripts/         报告外壳与可复算脚本
+examples/        样例台账与样例报告
 tests/           unittest 用例
-docs/history/    历史版本留档
 ```
 
-## 快速开始
+## 仓库收录范围
 
-```bash
-# 1. 校验技能包结构
-python scripts/validate_skills.py
+本仓库是**可直接阅读的核心版本**：五个技能的 SKILL.md、报告交互规范、报告外壳 `report_shell.py`、十项分析参考。
 
-# 2. 跑测试
-python -m unittest discover -s tests
+完整发布包（含 `docs/00–06` 口径详解、全部 `references/`、`scripts/metrics.py` `scoring.py` `validate_skills.py` `render_report_html.py`、六份测试、CI 配置、样例 HTML/PDF）在本地以 zip 形式分发，解压后即可直接 `git push` 或网页端拖拽上传。
 
-# 3. 装到本机技能目录（Windows）
-powershell -ExecutionPolicy Bypass -File scripts/install.ps1 -Destination "<你的技能目录>"
-```
+## 安装与使用
+
+把 `skills/` 下的五个目录拷到你的助手技能目录（如 `.doubao/agent_mode/workspace/.user_skills/`），或直接用 `scripts/install.ps1 -Destination <技能目录>`。
 
 装好后直接对助手说：
 
