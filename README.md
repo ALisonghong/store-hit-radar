@@ -2,9 +2,13 @@
 
 > 给一人生意或小店用的**选品拷问工具**。不是"哪个品在爆"，而是"这个品你接不接得住"。
 
+<img src="docs/assets/report-preview.svg" alt="报告首屏：吸顶目录、可点 KPI 卡、候选池判定色签" width="100%">
+
+上面的图就是它交付的样子：一张自带目录的单文件 HTML，点数字能跳到对应章节，直接浏览器打开、离线可看、可以直接打印成 PDF。
+
 一套跑在**对话式 AI 助手**里的技能包（Agent Skills），把淘宝/抖音/小红书/1688 四个平台的信号转化成一个能执行的结论：**这批品里，那几个能上、定多少钱、去哪家拿货。**
 
-输出是一份可复算的报告（HTML/PDF）+ 一份可直接填的台账（CSV）。所有数字都能回推到某一条链接、某一天的赞数、某一家厂家的报价。
+输出是报告（HTML/PDF）+ 一份可直接填的台账（CSV）。所有数字都能回推到某一条链接、某一天的赞数、某一家厂家的报价。
 
 ## 它解决什么问题
 
@@ -63,6 +67,8 @@
 
 v1.0.9 的报告目录是 `<a href="#s6">`，但脚本里先 `preventDefault()` 再 `scrollIntoView()`。在 `file://` 下脚本滚动被拦时，默认跳转已经被自己摧掉，用户看到的就是"点了没反应"。
 
+<img src="docs/assets/interactive-demo.svg" alt="点目录由原生锚点直接跳转，目录项同步加深" width="100%">
+
 修正后的红线（`docs/07-interactive-report.md`）：
 
 - **跳转只交给原生锚点** + CSS `scroll-behavior:smooth`，不调 `preventDefault()`；
@@ -75,18 +81,20 @@ v1.0.9 的报告目录是 `<a href="#s6">`，但脚本里先 `preventDefault()` 
 ## 目录结构
 
 ```
-skills/          五个技能（SKILL.md + references）
-docs/            口径详解：07 交互报告规范等
-scripts/         报告外壳与可复算脚本
-examples/        样例台账与样例报告
-tests/           unittest 用例
+├─ skills/          五个技能（SKILL.md + references）
+├─ docs/
+│  ├─ 07-interactive-report.md   报告交互规范
+│  └─ assets/                    效果图（SVG，GitHub 可直接渲染）
+├─ scripts/
+│  └─ report_shell.py            报告外壳（目录 / KPI 卡 / 冀底 / 回顶）
+└─ examples/        样例台账与样例报告
 ```
 
 ## 仓库收录范围
 
-本仓库是**可直接阅读的核心版本**：五个技能的 SKILL.md、报告交互规范、报告外壳 `report_shell.py`、十项分析参考。
+本仓库是**可直接阅读的核心版本**：五个技能的 SKILL.md、报告交互规范、报告外壳 `report_shell.py`、十项分析参考、两张效果图。
 
-完整发布包（含 `docs/00–06` 口径详解、全部 `references/`、`scripts/metrics.py` `scoring.py` `validate_skills.py` `render_report_html.py`、六份测试、CI 配置、样例 HTML/PDF）在本地以 zip 形式分发，解压后即可直接 `git push` 或网页端拖拽上传。
+完整发布包（含 `docs/00–06` 口径详解、全部 `references/`、`scripts/metrics.py` `scoring.py` `validate_skills.py` `render_report_html.py`、六份测试、CI 配置、样例 HTML/PDF）以 zip 形式分发，解压后即可 `git push` 或网页端拖拽上传。
 
 ## 安装与使用
 
@@ -111,6 +119,7 @@ tests/           unittest 用例
 - 小红书/淘宝/1688 的一手数据需要登录态，技能会在登录墙停下请你接管；
 - 1688 后台代发价必须在登录后核对，页面批发价不能直接算到手；
 - 互动数据超过 7 天视为过期，不能当现况；
+- 效果图是矢量示意图（为了在 GitHub 直接渲染、零外部依赖），数值取自一次真实跑批（店铺 9 SKU / 4 粉丝 / 0 成交）；
 - 二进制样例（PDF/PNG）体积较大，不全部入库，需要时用脚本重生成。
 
 ## License
