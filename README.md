@@ -6,6 +6,8 @@
 
 这就是它交付的样子：一张自带目录的单文件 HTML，点数字能跳到对应章节，浏览器直接打开、离线可看、可以直接打印成 PDF。
 
+**完整技能包 v1.0.10（72 个文件，含 docs/00–06、全部 references、9 个脚本、6 份测试）：[点此下载 zip](https://aka.doubaocdn.com/s/gYPounFppY)**
+
 一套跑在**对话式 AI 助手**里的技能包（Agent Skills），把淘宝/抖音/小红书/1688 四个平台的信号转化成一个能执行的结论：**这批品里，哪几个能上、定多少钱、去哪家拿货。**
 
 输出是报告（HTML/PDF）+ 一份可直接填的台账（CSV）。所有数字都能回推到某一条链接、某一天的赞数、某一家厂家的报价。
@@ -15,7 +17,7 @@
 选品的常见死法不是"没找到爆款"，而是：
 
 - 在四个平台看到同一个品，就以为那是共振——其实只是同一批供应商在四个平台铺货；
-- 适配分在"想象中的货源"上打得很高，一去 1688 发现 3 件起、运费 13 元，分数立刻塔；
+- 适配分在"想象中的货源"上打得很高，一去 1688 发现 3 件起、运费 13 元，分数立刻塌；
 - 只算毛利不算净利，佣金、运费险、退货损耗一扣，卖一单亏两元；
 - 目录做成了链，点了没反应（真的发生过，v1.0.10 修的就是这个）。
 
@@ -94,7 +96,11 @@ v1.0.9 的报告目录是 `<a href="#s6">`，但脚本里先 `preventDefault()` 
 
 本仓库是**可直接阅读的核心版本**：五个技能的 SKILL.md、报告交互规范、报告外壳 `report_shell.py`、十项分析参考、两张效果图。
 
-完整发布包（含 `docs/00–06` 口径详解、全部 `references/`、`scripts/metrics.py` `scoring.py` `validate_skills.py` `render_report_html.py`、六份测试、CI 配置、样例 HTML/PDF）以 zip 形式分发，解压后即可 `git push` 或网页端拖拽上传。
+完整发布包（含 `docs/00–06` 口径详解、全部 `references/`、`scripts/metrics.py` `scoring.py` `validate_skills.py` `render_report_html.py`、六份测试、CI 配置、样例 HTML/PDF，共 72 个文件）在这里下载：
+
+**➡ [store-hit-radar-v1.0.10.zip](https://aka.doubaocdn.com/s/gYPounFppY)**
+
+解压后即可 `git push` 或网页端拖拽上传。
 
 ## 安装与使用
 
